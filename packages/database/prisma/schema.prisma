@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String          @id @default(cuid())
+  email        String          @unique
+  name         String
+  passwordHash String?
+  avatarUrl    String?
+  role         String          @default("USER")
+  preferences  UserPreference?
+  documents    Document[]
+  annotations  Annotation[]
+  sessions     ReadingSession[]
+  folders      Folder[]
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+}
+
+model UserPreference {
+  id               String   @id @default(cuid())
+  userId           String   @unique
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  theme            String   @default("dark")
+  readingMode      String   @default("dyslexia")
+  fontFamily       String   @default("Lexend")
+  fontSize         Int      @default(20)
+  letterSpacing    Float    @default(0.06)
+  wordSpacing      Float    @default(0.18)
+  lineHeight       Float    @default(1.8)
+  paragraphWidth   Int      @default(760)
+  ttsVoice         String?
+  ttsSpeed         Float    @default(1)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Folder {
+  id        String     @id @default(cuid())
+  name      String
+  userId    String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  documents Document[]
+  createdAt DateTime   @default(now())
+}
+
+model Document {
+  id             String           @id @default(cuid())
+  title          String
+  type           String
+  storageUrl     String?
+  extractedText  String           @default("")
+  summary        String?
+  tags           String           @default("[]")
+  favorite       Boolean          @default(false)
+  progress       Float            @default(0)
+  userId         String
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  folderId       String?
+  folder         Folder?          @relation(fields: [folderId], references: [id])
+  annotations    Annotation[]
+  sessions       ReadingSession[]
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+}
+
+model Annotation {
+  id         String   @id @default(cuid())
+  documentId String
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind       String
+  quote      String
+  note       String?
+  color      String   @default("#a78bfa")
+  page       Int?
+  position   String?
+  createdAt  DateTime @default(now())
+}
+
+model ReadingSession {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  documentId  String
+  document    Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  seconds     Int
+  wordsRead   Int
+  focusScore  Float    @default(0)
+  createdAt   DateTime @default(now())
+}

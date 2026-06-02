@@ -1,0 +1,79 @@
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #070813;
+  color: #f8fbff;
+  font-family: Lexend, Arial, sans-serif;
+}
+
+body.dyslexia-mode {
+  background: #f4efe3;
+  color: #111827;
+  font-family: "Comic Sans MS", "Comic Sans", "OpenDyslexic", Lexend, Arial, sans-serif;
+  line-height: 1.75;
+  letter-spacing: 0.04em;
+}
+
+body.dyslexia-mode .glass {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(148, 148, 148, 0.22);
+  color: #111827;
+}
+
+body.dyslexia-mode button,
+body.dyslexia-mode input,
+body.dyslexia-mode textarea,
+body.dyslexia-mode select {
+  font-family: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(20px);
+}
+
+.light-surface {
+  background: rgba(248, 251, 255, 0.94);
+  color: #111827;
+}
+
+.reader-word.active {
+  background: rgba(96, 231, 255, 0.24);
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
